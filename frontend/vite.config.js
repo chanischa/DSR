@@ -1,13 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Proxy /api → backend so the frontend can call it without CORS fuss
-export default defineConfig({
+// base '/DSR/' for GitHub Pages (repo name), '/' for local dev.
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/DSR/' : '/',
   plugins: [react()],
   server: {
     port: 5173,
-    proxy: {
-      '/api': 'http://localhost:4000',
-    },
   },
-});
+}));
